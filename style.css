@@ -1,0 +1,50 @@
+/* Palette « salle de classe » : ardoise, craie, menthe, jaune craie, corail */
+:root{--ardoise:#1D3B3A;--craie:#F5F7F4;--menthe:#2F8F7B;--jaune:#F3C64B;--corail:#C94A32;--trait:#D5DDD8}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;background:var(--craie);color:var(--ardoise);line-height:1.5}
+[hidden]{display:none!important}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:2px solid var(--ardoise);background:var(--ardoise);color:var(--craie);padding:.7rem 1.2rem;border-radius:10px}
+button:hover{filter:brightness(1.15)}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:2px}
+.secondaire,.discret{background:transparent;color:var(--ardoise)}
+.discret{border-color:transparent;text-decoration:underline}
+#btn-settings{position:fixed;top:.6rem;right:.8rem;z-index:5;padding:.3rem .6rem}
+
+/* Accueil */
+#home{max-width:760px;margin:0 auto;padding:4rem 1.5rem}
+h1{font-size:clamp(3rem,9vw,5.5rem);margin:0;letter-spacing:-.03em;line-height:1}
+.sous-titre{margin:.2rem 0 1.5rem;font-size:1.1rem}
+.slogan{font-size:1.4rem;font-weight:600;max-width:36ch}
+.intro{max-width:60ch}
+.modes{display:grid;gap:1rem;margin-top:2rem}
+.mode{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;text-align:left;padding:1.4rem 1.6rem;font-size:1.3rem;background:var(--jaune);color:var(--ardoise);border-color:var(--ardoise)}
+.mode span{font-size:1rem}
+
+/* Entraînement */
+#train{max-width:1100px;margin:0 auto;padding:1rem 1.5rem 2rem}
+.barre{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;padding:.5rem 0 1rem;border-bottom:1px solid var(--trait)}
+.barre select{padding:.3rem;border:1px solid var(--ardoise);border-radius:6px;background:#fff}
+.check{max-width:34ch;font-size:.9rem}
+.haut{padding:2.5rem 0;text-align:center}
+#mode-titre{margin:0;font-size:1rem}
+#consigne{font-size:clamp(1.8rem,5vw,3.2rem);margin:.5rem auto 1.2rem;max-width:24ch;line-height:1.15}
+.bas{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;min-height:280px}
+.col-micro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
+#btn-micro{width:200px;height:200px;border-radius:50%;font-size:1.5rem;background:var(--menthe);border-color:var(--menthe)}
+#btn-micro[aria-pressed="true"]{background:var(--corail);border-color:var(--corail);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 18px rgba(201,74,50,.2)}}
+.col-feedback{background:#fff;border:2px solid var(--ardoise);border-radius:14px;padding:1.2rem 1.5rem;font-size:1.1rem;overflow:auto}
+.col-feedback .vide{color:#6a7f7c}
+.ok{color:var(--menthe);font-weight:700}.ko{color:var(--corail);font-weight:700}
+.entendu{background:var(--craie);border-left:5px solid var(--jaune);padding:.5rem .8rem;margin:.4rem 0}
+.pied{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;margin-top:1.5rem}
+#btn-suivant{margin-left:auto}
+
+/* Modale */
+dialog{border:2px solid var(--ardoise);border-radius:14px;padding:1.5rem;max-width:440px;width:90%}
+dialog label{display:block}dialog input{width:100%;padding:.6rem;margin-top:.4rem}
+.note{font-size:.85rem}.actions{display:flex;gap:.8rem;justify-content:flex-end}
+
+@media(max-width:720px){.bas{grid-template-columns:1fr}#btn-micro{width:150px;height:150px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}

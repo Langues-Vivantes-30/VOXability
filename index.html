@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VOXability</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Bouton Paramètres (clé API Gemini) -->
+  <button id="btn-settings" class="discret" aria-label="Paramètres">Paramètres</button>
+
+  <!-- PAGE D'ACCUEIL -->
+  <main id="home">
+    <h1>VOXability</h1>
+    <p class="sous-titre"><em>Verbal On-the-spot eXpressions</em></p>
+    <p class="slogan">« Les bons mots, au bon moment, pour faire classe en anglais. »</p>
+    <p class="intro">Pas besoin d'être parfait : ici, vous vous entraînez à voix haute, à votre rythme, pour trouver les phrases utiles en classe. Votre voix n'est jamais enregistrée.</p>
+    <div class="modes">
+      <button class="mode" data-mode="repeter"><strong>1. Répéter</strong><span>J'écoute une consigne et je la redis.</span></button>
+      <button class="mode" data-mode="produire"><strong>2. Produire</strong><span>Je trouve la bonne consigne pour une situation.</span></button>
+      <button class="mode" data-mode="seance"><strong>3. Mener la séance</strong><span>J'enchaîne au moins 3 consignes.</span></button>
+    </div>
+  </main>
+
+  <!-- ESPACE D'ENTRAÎNEMENT (commun aux 3 modes) -->
+  <section id="train" hidden>
+    <div class="barre">
+      <button id="btn-home" class="discret">Retour à l'accueil</button>
+      <label>Niveau des élèves
+        <select id="niveau"><option value="pre_a1">Pré-A1</option><option value="a1">A1</option></select>
+      </label>
+      <label class="check"><input type="checkbox" id="apprentissage"> Mode apprentissage (3 répétitions réussies obligatoires pour valider)</label>
+    </div>
+
+    <div class="haut">
+      <p id="mode-titre"></p>
+      <h2 id="consigne"></h2>
+      <button id="btn-ecouter" class="secondaire" hidden>Écouter un exemple</button>
+    </div>
+
+    <div class="bas">
+      <div class="col-micro">
+        <button id="btn-micro" aria-pressed="false"><span id="micro-label">Parler</span></button>
+        <p id="micro-etat" aria-live="polite"></p>
+      </div>
+      <div id="feedback" class="col-feedback" aria-live="polite">
+        <p class="vide">Appuyez sur « Parler » et lancez-vous.</p>
+      </div>
+    </div>
+
+    <div class="pied">
+      <button id="btn-pdf" class="secondaire">Exporter mes consignes travaillées en PDF</button>
+      <button id="btn-analyse" class="secondaire" hidden>Analyser ma séance</button>
+      <button id="btn-suivant">Suivant</button>
+    </div>
+  </section>
+
+  <!-- MODALE PARAMÈTRES -->
+  <dialog id="dlg">
+    <form method="dialog">
+      <h3>Paramètres</h3>
+      <label>Clé API Gemini (gratuite, via Google AI Studio)
+        <input type="password" id="cle" autocomplete="off" placeholder="Collez votre clé ici">
+      </label>
+      <p class="note">La clé reste dans ce navigateur (localStorage). Elle sert uniquement aux modes 2 et 3.</p>
+      <div class="actions"><button value="cancel" class="secondaire">Fermer</button><button id="btn-save-key" value="ok">Enregistrer</button></div>
+    </form>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="donnees.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
