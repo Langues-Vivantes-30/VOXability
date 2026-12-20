@@ -30,6 +30,7 @@ const DONNEES = {
     a1: [
       { contexte: "Vous voulez que les élèves se mettent en rang pour aller en récréation." },
       { contexte: "Vous demandez à un élève de distribuer les feuilles." },
+	  { contexte: "Vous demandez à un élève de venir au tableau." },
       { contexte: "Vous demandez aux élèves de ranger leur trousse." },
       { contexte: "Vous demandez à un élève de répéter plus fort." },
       { contexte: "Vous voulez que les élèves travaillent par deux." }
@@ -40,6 +41,7 @@ const DONNEES = {
     pre_a1: [
       { situation: "Début de séance : saluer la classe, demander comment ça va et faire asseoir les élèves." },
       { situation: "Chanter une comptine : demander d'écouter, de se lever puis de chanter avec vous." },
+	  { situation: "Les élèves ne sont plus attentifs : retrouver l'attention du groupe" },
       { situation: "Jeu de cartes : montrer une carte, demander de répéter, féliciter." },
       { situation: "Fin de séance : féliciter la classe, demander de ranger, dire au revoir." },
       { situation: "Activité de coloriage : distribuer, demander de prendre un crayon, demander de colorier." }
@@ -48,6 +50,7 @@ const DONNEES = {
       { situation: "Début de séance : saluer, faire l'appel et demander la date." },
       { situation: "Présenter le vocabulaire des animaux : montrer, faire répéter, poser une question." },
       { situation: "Organiser un jeu : former des groupes, expliquer la règle, lancer le jeu." },
+	  { situation: "Organiser un travail par deux : Expliquer l'organisation des paires, expliquer qu'ils vont devoir se poser des questions et répondre." },
       { situation: "Gérer le bruit : demander le calme, rappeler la règle, remercier la classe." },
       { situation: "Fin de séance : faire ranger, féliciter, dire au revoir et à bientôt." }
     ]
