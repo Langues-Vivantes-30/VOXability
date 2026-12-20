@@ -1,50 +1,78 @@
-/* Palette « salle de classe » : ardoise, craie, menthe, jaune craie, corail */
-:root{--ardoise:#1D3B3A;--craie:#F5F7F4;--menthe:#2F8F7B;--jaune:#F3C64B;--corail:#C94A32;--trait:#D5DDD8}
+/* VOXability : charte « cour de récré » — couleurs vives, formes rondes, ombres autocollant */
+:root{
+  --ciel:#E6F4FF;      /* fond */
+  --encre:#26235A;     /* texte (bleu nuit) */
+  --soleil:#FFC93C;    /* mode 1 */
+  --bonbon:#FF7A9C;    /* mode 2 */
+  --lagon:#22C1B0;     /* mode 3 / micro */
+  --violet:#6B4EF2;    /* actions */
+  --blanc:#fff;
+  --ombre:4px 4px 0 var(--encre);
+  --icone:52px;        /* taille commune des boutons-icônes */
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;background:var(--craie);color:var(--ardoise);line-height:1.5}
+body{margin:0;font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--ciel);color:var(--encre);line-height:1.5;position:relative;overflow-x:hidden}
+/* Deux grandes formes plates en arrière-plan */
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%}
+body::before{width:380px;height:380px;background:var(--soleil);opacity:.35;left:-120px;bottom:-120px}
+body::after{width:300px;height:300px;background:var(--bonbon);opacity:.25;right:-90px;top:35%}
 [hidden]{display:none!important}
 button,select,input{font:inherit;color:inherit}
-button{cursor:pointer;border:2px solid var(--ardoise);background:var(--ardoise);color:var(--craie);padding:.7rem 1.2rem;border-radius:10px}
-button:hover{filter:brightness(1.15)}
-:focus-visible{outline:3px solid var(--jaune);outline-offset:2px}
-.secondaire,.discret{background:transparent;color:var(--ardoise)}
-.discret{border-color:transparent;text-decoration:underline}
-#btn-settings{position:fixed;top:.6rem;right:.8rem;z-index:5;padding:.3rem .6rem}
+h1,h2,h3,.mode strong,#btn-micro{font-family:"Fredoka","Nunito",sans-serif}
+button{cursor:pointer;border:3px solid var(--encre);background:var(--violet);color:var(--blanc);padding:.7rem 1.4rem;border-radius:999px;font-weight:800;box-shadow:var(--ombre);transition:transform .1s,box-shadow .1s}
+button:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--encre)}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--encre)}
+:focus-visible{outline:4px solid var(--soleil);outline-offset:3px}
+.secondaire{background:var(--blanc);color:var(--encre)}
+
+/* En-tête : logo + paramètres, en haut à droite */
+.entete{display:flex;justify-content:flex-end;align-items:center;gap:.9rem;padding:.8rem 1.2rem}
+.logo{height:var(--icone);width:auto;display:block}
+.icone{width:var(--icone);height:var(--icone);padding:0;border-radius:50%;background:var(--blanc);display:grid;place-items:center}
+.icone img{width:60%;height:60%;object-fit:contain;display:block}
 
 /* Accueil */
-#home{max-width:760px;margin:0 auto;padding:4rem 1.5rem}
-h1{font-size:clamp(3rem,9vw,5.5rem);margin:0;letter-spacing:-.03em;line-height:1}
-.sous-titre{margin:.2rem 0 1.5rem;font-size:1.1rem}
-.slogan{font-size:1.4rem;font-weight:600;max-width:36ch}
-.intro{max-width:60ch}
-.modes{display:grid;gap:1rem;margin-top:2rem}
-.mode{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;text-align:left;padding:1.4rem 1.6rem;font-size:1.3rem;background:var(--jaune);color:var(--ardoise);border-color:var(--ardoise)}
-.mode span{font-size:1rem}
+#home{max-width:780px;margin:0 auto;padding:1rem 1.5rem 4rem}
+h1{font-size:clamp(3.2rem,10vw,6rem);margin:0;line-height:1;color:var(--violet);text-shadow:4px 4px 0 var(--soleil)}
+.sous-titre{margin:.4rem 0 1.5rem;font-size:1.1rem}
+.slogan{font-family:"Fredoka",sans-serif;font-size:1.5rem;font-weight:500;max-width:34ch;margin:0 0 1rem}
+.intro{max-width:60ch;font-size:1.05rem}
+.modes{display:grid;gap:1.2rem;margin-top:2rem}
+.mode{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;text-align:left;padding:1.3rem 1.8rem;font-size:1.5rem;color:var(--encre);border-radius:28px}
+.mode span{font-family:"Nunito",sans-serif;font-size:1rem;font-weight:600}
+.mode[data-mode="repeter"]{background:var(--soleil)}
+.mode[data-mode="produire"]{background:var(--bonbon)}
+.mode[data-mode="seance"]{background:var(--lagon)}
 
 /* Entraînement */
-#train{max-width:1100px;margin:0 auto;padding:1rem 1.5rem 2rem}
-.barre{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;padding:.5rem 0 1rem;border-bottom:1px solid var(--trait)}
-.barre select{padding:.3rem;border:1px solid var(--ardoise);border-radius:6px;background:#fff}
-.check{max-width:34ch;font-size:.9rem}
-.haut{padding:2.5rem 0;text-align:center}
-#mode-titre{margin:0;font-size:1rem}
-#consigne{font-size:clamp(1.8rem,5vw,3.2rem);margin:.5rem auto 1.2rem;max-width:24ch;line-height:1.15}
+#train{max-width:1100px;margin:0 auto;padding:0 1.5rem 2rem}
+.barre{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;padding:.6rem 1rem;background:var(--blanc);border:3px solid var(--encre);border-radius:999px}
+.barre label{font-weight:700}
+.barre select{padding:.35rem .8rem;border:2px solid var(--encre);border-radius:999px;background:var(--ciel);font-weight:800}
+.check{max-width:36ch;font-size:.9rem}
+.haut{margin:1.8rem 0;text-align:center}
+#mode-titre{margin:0 0 .6rem;font-weight:800}
+/* La consigne s'affiche dans une bulle de BD */
+#consigne{position:relative;display:inline-block;font-size:clamp(1.8rem,5vw,3.2rem);margin:0 auto 2rem;max-width:22ch;line-height:1.2;padding:1.4rem 2.2rem;background:var(--blanc);border:3px solid var(--encre);border-radius:40px;box-shadow:var(--ombre)}
+#consigne::after{content:"";position:absolute;left:50%;bottom:-22px;width:26px;height:26px;background:var(--blanc);border-right:3px solid var(--encre);border-bottom:3px solid var(--encre);transform:translateX(-50%) rotate(45deg) skew(10deg,10deg)}
+#btn-ecouter{display:block;margin:0 auto}
 .bas{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;min-height:280px}
 .col-micro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
-#btn-micro{width:200px;height:200px;border-radius:50%;font-size:1.5rem;background:var(--menthe);border-color:var(--menthe)}
-#btn-micro[aria-pressed="true"]{background:var(--corail);border-color:var(--corail);animation:pulse 1.2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 18px rgba(201,74,50,.2)}}
-.col-feedback{background:#fff;border:2px solid var(--ardoise);border-radius:14px;padding:1.2rem 1.5rem;font-size:1.1rem;overflow:auto}
-.col-feedback .vide{color:#6a7f7c}
-.ok{color:var(--menthe);font-weight:700}.ko{color:var(--corail);font-weight:700}
-.entendu{background:var(--craie);border-left:5px solid var(--jaune);padding:.5rem .8rem;margin:.4rem 0}
-.pied{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;margin-top:1.5rem}
+#btn-micro{width:200px;height:200px;border-radius:50%;font-size:1.8rem;background:var(--lagon);color:var(--encre)}
+#btn-micro[aria-pressed="true"]{background:var(--bonbon);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:4px 4px 0 var(--encre),0 0 0 18px rgba(255,122,156,.35)}}
+.col-feedback{background:var(--blanc);border:3px solid var(--encre);border-radius:28px;box-shadow:var(--ombre);padding:1.2rem 1.6rem;font-size:1.1rem;overflow:auto}
+.col-feedback .vide{opacity:.6}
+.ok{color:#0C8A7B;font-weight:800}.ko{color:#D6335E;font-weight:800}
+.entendu{background:var(--ciel);border-left:6px solid var(--soleil);border-radius:8px;padding:.5rem .8rem;margin:.4rem 0}
+.pied{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;margin-top:1.8rem}
 #btn-suivant{margin-left:auto}
 
 /* Modale */
-dialog{border:2px solid var(--ardoise);border-radius:14px;padding:1.5rem;max-width:440px;width:90%}
-dialog label{display:block}dialog input{width:100%;padding:.6rem;margin-top:.4rem}
+dialog{border:3px solid var(--encre);border-radius:28px;box-shadow:var(--ombre);padding:1.5rem;max-width:440px;width:90%;background:var(--blanc);color:var(--encre)}
+dialog label{display:block;font-weight:700}
+dialog input{width:100%;padding:.6rem 1rem;margin-top:.4rem;border:2px solid var(--encre);border-radius:999px}
 .note{font-size:.85rem}.actions{display:flex;gap:.8rem;justify-content:flex-end}
 
-@media(max-width:720px){.bas{grid-template-columns:1fr}#btn-micro{width:150px;height:150px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:720px){.bas{grid-template-columns:1fr}#btn-micro{width:150px;height:150px}:root{--icone:44px}.barre{border-radius:28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

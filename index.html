@@ -4,11 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VOXability</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Bouton Paramètres (clé API Gemini) -->
-  <button id="btn-settings" class="discret" aria-label="Paramètres">Paramètres</button>
+  <!-- En-tête : logo + bouton Paramètres (clé API Gemini), en haut à droite -->
+  <header class="entete">
+    <img class="logo" src="IMG/logo.png" alt="Logo VOXability">
+    <button id="btn-settings" class="icone" aria-label="Paramètres" title="Paramètres"><img src="IMG/btn-settings.png" alt=""></button>
+  </header>
 
   <!-- PAGE D'ACCUEIL -->
   <main id="home">
@@ -26,7 +32,7 @@
   <!-- ESPACE D'ENTRAÎNEMENT (commun aux 3 modes) -->
   <section id="train" hidden>
     <div class="barre">
-      <button id="btn-home" class="discret">Retour à l'accueil</button>
+      <button id="btn-home" class="icone" aria-label="Retour à l'accueil" title="Retour à l'accueil"><img src="IMG/btn-home.svg" alt=""></button>
       <label>Niveau des élèves
         <select id="niveau"><option value="pre_a1">Pré-A1</option><option value="a1">A1</option></select>
       </label>
