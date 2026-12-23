@@ -139,6 +139,10 @@ function log(texte) { // historique pour le PDF (une seule fois par item)
 }
 
 /* ---------- Gemini ---------- */
+// Nom du modèle : à changer ici si Google en retire un (erreur 404).
+// Liste à jour : https://ai.google.dev/gemini-api/docs/deprecations
+const MODELE = 'gemini-3.5-flash-lite';
+
 async function gemini(consigne) {
   const cle = localStorage.getItem('vox_gemini_key');
   if (!cle) { fb('<p class="ko">Ajoutez votre clé Gemini dans « Paramètres ».</p>'); $('#dlg').showModal(); return null; }
@@ -147,12 +151,15 @@ ${consigne}
 La transcription vient d'une reconnaissance vocale : ignore ponctuation et majuscules.
 Réponds UNIQUEMENT en JSON : {"verdict":"Validé" ou "À améliorer","conseil":"conseil bienveillant de 1 à 3 phrases en français, avec une formulation anglaise correcte si utile"}`;
   try {
-    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODELE}:generateContent`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cle },
       body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } })
     });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error('HTTP ' + res.status + (err.error?.message ? ' : ' + err.error.message : ''));
+    }
     const data = await res.json();
     return JSON.parse(data.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim());
   } catch (e) {
